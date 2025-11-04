@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manav's Creative Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1: #071A52; /* deep blue */
+      --grad-a: linear-gradient(135deg,#082b6b 0%, #00c6ff 50%, #7b2ff7 100%);
+      --glass: rgba(255,255,255,0.06);
+      --card: rgba(255,255,255,0.04);
+      --accent: #00e0ff;
+      --accent-2: #7b2ff7;
+      --text: #eaf3ff;
+      --muted: rgba(234,243,255,0.75);
+      --shadow: 0 8px 30px rgba(8,26,82,0.45);
+      --radius: 14px;
+      --glass-border: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',system-ui,Segoe UI,Roboto,Helvetica,Arial;scroll-behavior:smooth;background:var(--bg-1);color:var(--text);}
+
+    /* GLOBAL LAYOUT */
+    .container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+    /* ABSTRACT BACKGROUND */
+    .page-bg{
+      position:fixed;inset:0;z-index:-2;pointer-events:none;
+      background: radial-gradient(800px 400px at 10% 10%, rgba(0,198,255,0.06), transparent), radial-gradient(600px 350px at 85% 90%, rgba(123,47,247,0.06), transparent), linear-gradient(180deg, rgba(3,10,30,0.6), rgba(3,6,18,0.85));
+      backdrop-filter: blur(8px);
+    }
+    /* decorative SVG blobs */
+    .blobs{position:fixed;inset:0;z-index:-1;opacity:0.9}
+    .blob{position:absolute;filter:blur(36px);opacity:0.9}
+    .blob.a{left:-15%;top:-5%;width:720px;height:720px;background:radial-gradient(circle at 30% 30%, #00c6ff66, transparent 35%), linear-gradient(180deg,#00c6ff33,#7b2ff733);border-radius:50%;}
+    .blob.b{right:-10%;bottom:-10%;width:640px;height:640px;background:radial-gradient(circle at 70% 70%, #7b2ff766, transparent 30%), linear-gradient(180deg,#7b2ff799,#002b7a11);border-radius:50%;}
+
+    /* HEADER */
+    header{position:fixed;top:18px;left:0;right:0;z-index:40;display:flex;justify-content:center}
+    .nav-wrap{width:100%;max-width:1200px;padding:12px 18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:18px;backdrop-filter: blur(8px);border:1px solid var(--glass-border)}
+    .logo{font-weight:700;font-size:18px;letter-spacing:0.3px}
+    .logo small{display:block;font-weight:400;font-size:11px;opacity:0.9}
+    nav{margin-left:auto}
+    .menu{display:flex;gap:18px;align-items:center}
+    .menu a{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14px;opacity:0.95}
+    .menu a:hover{transform:translateY(-3px);background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));box-shadow:0 6px 18px rgba(10,40,80,0.25)}
+
+    .cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:8px 14px;border-radius:10px;color:#03102a;font-weight:700}
+
+    /* HERO / ABOUT: full-screen split */
+    .hero{min-height:100vh;display:grid;align-items:center}
+    .split{display:grid;grid-template-columns:1fr 460px;gap:32px;align-items:center}
+
+    .intro{padding:84px 24px}
+    .eyebrow{display:inline-block;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,#0ea5ff22,#7b2ff722);color:var(--accent);font-weight:700;margin-bottom:18px}
+    h1{font-size:44px;margin:0 0 12px;line-height:1.05}
+    h1 .accent{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    p.lead{color:var(--muted);font-size:16px;margin:8px 0 20px;max-width:650px}
+    .hero-actions{display:flex;gap:12px;align-items:center}
+    .btn{padding:12px 18px;border-radius:12px;font-weight:700;border:none;cursor:pointer;background:transparent;color:var(--text);backdrop-filter: blur(6px)}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#02102a;box-shadow:0 12px 30px rgba(0,198,255,0.12)}
+
+    /* right image card */
+    .hero-visual{position:relative;padding:40px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:var(--shadow);border:1px solid var(--glass-border)}
+    .visual-inner{height:420px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#04224f 0%, #003e7a 50%, #004ea0 100%);position:relative}
+    .visual-inner img{width:100%;height:100%;object-fit:cover;display:block;opacity:0.95;transform:scale(1);transition:transform .8s cubic-bezier(.2,.9,.3,1)}
+    .visual-inner:hover img{transform:scale(1.06)}
+
+    /* SERVICES */
+    section.services{padding:84px 0}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:var(--card);padding:20px;border-radius:14px;min-height:170px;display:flex;flex-direction:column;gap:12px;transition:transform .35s ease, box-shadow .35s ease;border:1px solid rgba(255,255,255,0.03)}
+    .card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 20px 60px rgba(7,26,82,0.45)}
+    .card .icon{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(90deg,var(--accent-2),var(--accent));font-weight:800;color:#02102a}
+    .card h4{margin:0;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+
+    /* PORTFOLIO */
+    .portfolio{padding:72px 0}
+    .filters{display:flex;gap:10px;margin-bottom:18px}
+    .filter-btn{padding:8px 12px;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,0.04);cursor:pointer;font-weight:600}
+    .filter-btn.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#04102a}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .item{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.03)}
+    .item img{width:100%;height:240px;object-fit:cover;display:block;transition:transform .6s ease}
+    .item:hover img{transform:scale(1.06)}
+    .caption{position:absolute;left:12px;bottom:12px;background:linear-gradient(90deg,rgba(0,0,0,0.35),rgba(0,0,0,0.15));padding:8px 10px;border-radius:8px;font-weight:700}
+
+    /* TESTIMONIALS */
+    .test-grid{display:flex;gap:18px}
+    .test-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;min-width:240px;box-shadow:0 10px 30px rgba(5,10,30,0.35)}
+    .quote{font-size:14px;color:var(--muted)}
+    .client{margin-top:10px;font-weight:700}
+
+    /* CONTACT */
+    .contact{padding:72px 0;display:flex;justify-content:center}
+    .contact-card{max-width:760px;width:100%;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:28px;border-radius:16px;border:1px solid rgba(255,255,255,0.04);box-shadow:var(--shadow)}
+    form{display:grid;gap:12px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:var(--text);outline:none}
+    textarea{min-height:140px;resize:vertical}
+    .socials{display:flex;gap:12px;margin-top:8px}
+
+    /* FOOTER */
+    footer{background:#03102a;padding:28px 0;color:rgba(255,255,255,0.7)}
+    footer .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    footer a{color:rgba(255,255,255,0.75);text-decoration:none}
+
+    /* SCROLL TO TOP */
+    .to-top{position:fixed;right:22px;bottom:24px;padding:10px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;cursor:pointer;display:none;z-index:80}
+
+    /* REVEAL ANIMATIONS */
+    .reveal{opacity:0;transform:translateY(18px);transition:all .8s cubic-bezier(.2,.9,.3,1)}
+    .reveal.show{opacity:1;transform:none}
+
+    /* RESPONSIVE */
+    @media (max-width:1000px){
+      .split{grid-template-columns:1fr 360px}
+      .visual-inner{height:340px}
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:720px){
+      .nav-wrap{padding:10px}
+      .menu{display:none}
+      header{padding:12px}
+      .split{grid-template-columns:1fr}
+      .hero-visual{order:2}
+      .intro{padding:40px 8px}
+      h1{font-size:32px}
+      .visual-inner{height:260px}
+      .services-grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+      .test-grid{flex-direction:column}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page-bg"></div>
+  <div class="blobs">
+    <div class="blob a"></div>
+    <div class="blob b"></div>
+  </div>
+
+  <header>
+    <div class="nav-wrap container">
+      <div class="logo">manav's <strong>creative studio</strong><small>— design • code • motion</small></div>
+      <nav>
+        <div class="menu">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#feedback">Feedback</a>
+          <a href="#contact" class="cta">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / ABOUT -->
+    <section id="home" class="hero container">
+      <div class="split">
+        <div class="intro">
+          <span class="eyebrow">Welcome</span>
+          <h1>Design that <span class="accent">speaks</span>. Creativity that <span class="accent">inspires</span>.</h1>
+          <p class="lead">Manav's Creative Studio mixes modern design, smart UX, and pixel-perfect build to create digital experiences that connect with people. We craft brand identities, websites, motion design, and AI-assisted creative solutions.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+            <button class="btn" onclick="document.querySelector('#portfolio').scrollIntoView({behavior:'smooth'})">See Portfolio</button>
+          </div>
+          <div style="height:18px"></div>
+          <div class="reveal" style="display:flex;gap:12px;align-items:center">
+            <div style="font-size:13px;color:var(--muted)">Based in India — Remote work worldwide</div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-inner">
+            <!-- illustrative image: use an abstract SVG / gradient composition -->
+            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1400&auto=format&fit=crop&crop=faces" alt="Studio visual">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT (short expanded intro) -->
+    <section id="about" class="container" style="padding:36px 0">
+      <div class="reveal">
+        <h3 style="margin:0 0 8px">About Manav's Creative Studio</h3>
+        <p style="color:var(--muted);margin:0 0 6px">We blend strategy, visual storytelling, and frontend craftsmanship to build experiences — from brand systems to full product launches. Our workflow embraces human-centered design and fast iteration using modern tools and AI-assisted workflows.</p>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="services container">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <h2 style="margin:0">Services</h2>
+        <div style="color:var(--muted)">Tailored packages for startups, creators, and businesses</div>
+      </div>
+
+      <div class="services-grid">
+        <!-- Cards - 9 examples -->
+        <div class="card reveal">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="icon">🖌️</div>
+            <div>
+              <h4>Graphic Design</h4>
+              <p>Create bold visual identities, marketing assets, and print-ready artwork.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="icon">💻</div>
+            <div>
+              <h4>Web Design</h4>
+              <p>Modern responsive websites with accessible UI and fast performance.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="icon">🎬</div>
+            <div>
+              <h4>Video Editing</h4>
+              <p>Promotional videos, explainers, and social cuts with cinematic polish.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="icon">📱</div>
+            <div>
+              <h4>Social Media Content</h4>
+              <p>On-brand templates, reels, and post series to grow engagement.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="icon">🤖</div>
+            <div>
+              <h4>AI-assisted Creative</h4>
+              <p>Faster ideation, concept visualisation and content augmentation with AI tools.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="icon">📸</div>
+            <div>
+              <h4>Photography</h4>
+              <p>Brand shoots, product photography, and lifestyle imagery for campaigns.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="icon">🪄</div>
+            <div>
+              <h4>Animation</h4>
+              <p>Micro-interactions, UI animations, and short motion pieces for storytelling.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="icon">🏷️</div>
+            <div>
+              <h4>Branding</h4>
+              <p>Logo systems, brand guidelines and tone-of-voice for consistent experiences.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="icon">📈</div>
+            <div>
+              <h4>Digital Marketing</h4>
+              <p>Campaign strategy, creatives, and performance-focused assets.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="portfolio container">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <h2 style="margin:0">Portfolio</h2>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="design">Design</button>
+          <button class="filter-btn" data-filter="video">Video</button>
+          <button class="filter-btn" data-filter="web">Web</button>
+        </div>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <!-- sample items: using unsplash placeholders -->
+        <div class="item" data-cat="design"><img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=1200&auto=format&fit=crop" alt="work1"><div class="caption">Brand Identity</div></div>
+        <div class="item" data-cat="web"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop" alt="work2"><div class="caption">Website UI</div></div>
+        <div class="item" data-cat="video"><img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1200&auto=format&fit=crop" alt="work3"><div class="caption">Promo Video</div></div>
+        <div class="item" data-cat="design"><img src="https://images.unsplash.com/photo-1526318472351-c75fcf0701d3?q=80&w=1200&auto=format&fit=crop" alt="work4"><div class="caption">Packaging Design</div></div>
+        <div class="item" data-cat="web"><img src="https://images.unsplash.com/photo-1541534401786-2a00c2a9f6f6?q=80&w=1200&auto=format&fit=crop" alt="work5"><div class="caption">Landing Page</div></div>
+        <div class="item" data-cat="video"><img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1200&auto=format&fit=crop" alt="work6"><div class="caption">Video Cut</div></div>
+      </div>
+    </section>
+
+    <!-- FEEDBACK / TESTIMONIALS -->
+    <section id="feedback" class="container" style="padding:42px 0">
+      <h2 style="margin:0 0 12px">Client Feedback</h2>
+      <div class="test-grid">
+        <div class="test-card reveal">
+          <div class="quote">"Manav's creativity turned our brand around! The visual identity was crisp and memorable."</div>
+          <div class="client">— Asha Verma, Founder</div>
+        </div>
+        <div class="test-card reveal">
+          <div class="quote">"Fast, professional and detail-oriented. The website launch was smooth and we saw clicks increase."</div>
+          <div class="client">— Rohan Singh, Marketing Lead</div>
+        </div>
+        <div class="test-card reveal">
+          <div class="quote">"Creative ideas and strong execution — highly recommend for small businesses."</div>
+          <div class="client">— Meera Kapoor, CEO</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="contact-card">
+        <h3 style="margin-top:0">Get in touch</h3>
+        <p style="color:var(--muted)">Share a brief and I'll get back within 48 hours.</p>
+        <form id="contactForm">
+          <input type="text" id="name" placeholder="Your name" required />
+          <input type="email" id="email" placeholder="Your email" required />
+          <textarea id="message" placeholder="Your message" required></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px">
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <div style="color:var(--muted);font-size:13px">Or email: hello@manavstudio.test</div>
+          </div>
+        </form>
+        <div class="socials" style="margin-top:12px">
+          <a href="#" aria-label="instagram">Instagram</a>
+          <a href="#" aria-label="linkedin">LinkedIn</a>
+          <a href="#" aria-label="behance">Behance</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container row">
+      <div>&copy; <strong>Manav's Creative Studio</strong> — 2025. All rights reserved.</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" title="Scroll to top">↑</button>
+
+  <script>
+    // Smooth reveal on scroll using IntersectionObserver
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){e.target.classList.add('show')}
+      })
+    },{threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // Show scroll-to-top
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', ()=>{
+      if(window.scrollY > 420) toTop.style.display = 'block'; else toTop.style.display = 'none';
+    });
+    toTop.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+    // Active nav link highlight on scroll
+    const sections = document.querySelectorAll('main section');
+    const navLinks = document.querySelectorAll('.menu a');
+    const setActive = ()=>{
+      let index = sections.length;
+      while(--index && window.scrollY + 120 < sections[index].offsetTop){}
+      navLinks.forEach(a=>a.classList.remove('active'));
+      const id = sections[index]?.id;
+      if(id) document.querySelector('.menu a[href="#'+id+'"]')?.classList.add('active');
+    }
+    setActive();
+    window.addEventListener('scroll', setActive);
+
+    // Portfolio filter
+    document.querySelectorAll('.filter-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('#gallery .item').forEach(it=>{
+          if(f==='all' || it.dataset.cat===f) it.style.display='block'; else it.style.display='none';
+        });
+      })
+    });
+
+    // Simple contact form handler (demo)
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name||!email||!message) return alert('Please fill all fields');
+      // Simulate send
+      this.querySelector('button').textContent = 'Sent ✓';
+      setTimeout(()=>{this.reset();this.querySelector('button').textContent='Send Message';alert('Message sent (demo).')},900);
+    });
+
+    // Minor: nav menu clicks (smooth)
+    document.querySelectorAll('.menu a').forEach(a=>{
+      a.addEventListener('click', (ev)=>{
+        ev.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if(target) target.scrollIntoView({behavior:'smooth'});
+      })
+    });
+
+  </script>
+</body>
+</html>
